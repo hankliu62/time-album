@@ -3,10 +3,10 @@ const nextConfig = {
   reactStrictMode: true,
 }
 
-const isGithubActions = process.env.GITHUB_ACTIONS || false;
+const isGithubActions = process.env.GITHUB_PAGE_BUILD || false;
 
 if (isGithubActions) {
-  nextConfig.output = 'export';
+  // nextConfig.output = 'export';
   const repo = process.env.GITHUB_REPOSITORY.replace(/.*?\//, '');
   nextConfig.assetPrefix = `/${repo}/`;
   nextConfig.basePath = `/${repo}`;

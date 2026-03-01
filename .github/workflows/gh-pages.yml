@@ -32,6 +32,9 @@ jobs:
         run: pnpm install
       - name: 打包
         run: pnpm run build && touch ./out/.nojekyll
+        env:
+          GITHUB_PAGE_BUILD: true
+
       - name: 部署
         uses: JamesIves/github-pages-deploy-action@v4
         with:
