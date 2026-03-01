@@ -31,7 +31,7 @@ jobs:
       - name: 安装依赖
         run: pnpm install
       - name: 打包
-        run: pnpm run build && touch ./out/.nojekyll
+        run: pnpm run build && touch ./.next/.nojekyll
         env:
           GITHUB_PAGE_BUILD: true
 
@@ -39,5 +39,5 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: out
+          folder: .next
           clean: true
