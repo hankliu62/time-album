@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #18181b;
+  --color-secondary: #27272a;
+  --color-accent: #06b6d4;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-heading: "Archivo", system-ui, sans-serif;
+}
+
+/* 科技风 */
+[data-theme="tech"] {
+  --color-primary: #18181b;
+  --color-secondary: #27272a;
+  --color-accent: #06b6d4;
+}
+
+/* 赛博朋克 */
+[data-theme="cyberpunk"] {
+  --color-primary: #0a0a0f;
+  --color-secondary: #1a0a2e;
+  --color-accent: #ff00ff;
+}
+
+/* 怀旧风 */
+[data-theme="nostalgic"] {
+  --color-primary: #f5f0e6;
+  --color-secondary: #d4c4a8;
+  --color-accent: #8b7355;
+}
+
+/* 复古风 */
+[data-theme="vintage"] {
+  --color-primary: #2d2418;
+  --color-secondary: #4a3728;
+  --color-accent: #c9a86c;
+}
+
+/* 简约风 */
+[data-theme="minimalist"] {
+  --color-primary: #fafafa;
+  --color-secondary: #f1f5f9;
+  --color-accent: #0f172a;
+}
+
+/* 梦幻风 */
+[data-theme="dreamy"] {
+  --color-primary: #fef6ff;
+  --color-secondary: #f0e6ff;
+  --color-accent: #c084fc;
+}
+
+/* 暗黑风 */
+[data-theme="dark"] {
+  --color-primary: #09090b;
+  --color-secondary: #18181b;
+  --color-accent: #f8fafc;
+}
+
+/* 清新风 */
+[data-theme="fresh"] {
+  --color-primary: #f0fff4;
+  --color-secondary: #c6f6d5;
+  --color-accent: #48bb78;
+}
+
+body {
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 4px;
+}
+
+/* 平滑过渡 */
+* {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* 减少动画 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Antd Image Preview 毛玻璃效果 */
+.ant-image-preview .ant-image-preview-mask {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.45) !important;
+}
